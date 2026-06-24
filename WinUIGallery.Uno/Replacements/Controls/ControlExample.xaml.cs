@@ -141,7 +141,10 @@ public sealed partial class ControlExample : UserControl
         set { SetValue(SampleDefinitionProperty, value); }
     }
 
-    public static readonly DependencyProperty SubstitutionsProperty = DependencyProperty.Register("Substitutions", typeof(IList<ControlExampleSubstitution>), typeof(ControlExample), new PropertyMetadata(null));
+    // UNO CHANGE (uno-private#2154 F10): upstream registers "Substitutions" twice with ownerType
+    // ControlExample (here AND in SampleCodePresenter). WinUI returns the existing DP on the second
+    // Register; Uno throws "already exists", breaking every sample page. Reuse the single DP instead.
+    public static readonly DependencyProperty SubstitutionsProperty = SampleCodePresenter.SubstitutionsProperty;
     public IList<ControlExampleSubstitution> Substitutions
     {
         get { return (IList<ControlExampleSubstitution>)GetValue(SubstitutionsProperty); }

@@ -6,7 +6,10 @@
   -->
   <PropertyGroup>
     <UnoControlInfoDataInput>$(MSBuildThisFileDirectory)..\..\WinUIGallery\SampleSupport\Data\ControlInfoData.json</UnoControlInfoDataInput>
-    <UnoControlInfoDataOutput>$(IntermediateOutputPath)ControlInfoData.uno.json</UnoControlInfoDataOutput>
+    <!-- NOTE: $(IntermediateOutputPath) is not yet set when this file is imported (before the SDK
+         targets), so we use $(BaseIntermediateOutputPath) (= obj\) which IS set in the SDK props.
+         The filtered content is identical across TFMs, so a shared obj-root file is fine. -->
+    <UnoControlInfoDataOutput>$(BaseIntermediateOutputPath)ControlInfoData.uno.json</UnoControlInfoDataOutput>
   </PropertyGroup>
 
   <Target Name="GenerateUnoControlInfoData" BeforeTargets="BeforeCompile;CoreCompile">
