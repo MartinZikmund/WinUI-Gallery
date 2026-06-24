@@ -33,6 +33,12 @@
     </UnoFeatures>
   </PropertyGroup>
 
+  <!-- App icon + splash (Uno.Resizetizer). Placeholder art; swap for the real gallery icon later. -->
+  <ItemGroup>
+    <UnoIcon Include="Assets\icon.svg" />
+    <UnoSplashScreen Include="Assets\splash_screen.svg" Color="#1F1F1F" />
+  </ItemGroup>
+
   <!-- Expose the namespace property to the source generator. -->
   <ItemGroup>
     <CompilerVisibleProperty Include="NavigationMappingsNamespace" />
