@@ -1,0 +1,8 @@
+<Solution>
+  <!--
+    Standalone solution for the Uno Platform head. Kept separate from WinUIGallery.slnx so the
+    upstream WinUI solution is untouched (and upstream main keeps merging cleanly).
+  -->
+  <Project Path="WinUIGallery.Uno/WinUIGallery.Uno.csproj" />
+  <Project Path="WinUIGallery.SourceGenerator/WinUIGallery.SourceGenerator.csproj" />
+</Solution>

@@ -150,3 +150,34 @@ match WinUI's look (explicitly not Material).
   `BreadcrumbBar`, `TabView`) — audit verifies.
 - Linked-asset `ms-appx:///` resolution across heads (esp. WASM/Android packaging) — validate at runtime.
 - Maintaining the exclusion list as upstream adds samples — mitigated by single-source-of-truth design.
+
+## Implementation results (2026-06-24)
+
+Delivered on branch `feature/uno-platform-port`. The Uno head lives entirely in `WinUIGallery.Uno/`;
+upstream changes are limited to a new root `global.json` and a new standalone `WinUIGallery.Uno.slnx`
+(the upstream `WinUIGallery.slnx` is untouched).
+
+**Build status:** all four TFMs build with 0 errors — `net10.0-desktop`, `net10.0-browserwasm`,
+`net10.0-android`, `net10.0-ios`.
+
+**Runtime status (Desktop / Win32 Skia):** fully working and verified via the `winapp ui` automation
+CLI — shell, NavigationView tree, search, theming, Home hero, and interactive sample pages
+(CheckBox/Slider/GridView confirmed with live controls, Output panels, image data templates, and code
+presenters). 0 unhandled exceptions during navigation.
+
+**Key runtime fix:** `ControlExample` + `SampleCodePresenter` both register a `"Substitutions"`
+DependencyProperty with the same owner type; WinUI returns the existing DP on the duplicate, Uno
+throws. That broke every sample page (empty content). Fixed by having the `ControlExample` replacement
+reuse `SampleCodePresenter.SubstitutionsProperty`.
+
+**Excluded samples:** ~27, listed in `WinUIGallery.Uno/README.md` and driven by
+`build/UnoExclusions.props`. Some are inherently Windows-only; ~10 are blocked by current Uno gaps and
+should return once those are fixed.
+
+**Uno discrepancies:** 10 findings (F1–F10) logged as comments on `unoplatform/uno-private#2154`,
+including two high-impact codegen/runtime bugs (F7 object-property quote escaping, F10 duplicate DP
+registration).
+
+**Follow-ups:** smoke-test WASM/Android/iOS at runtime; revisit the ~10 gap-blocked samples as the Uno
+findings are addressed; replace the placeholder app icon/splash with the real gallery artwork; remove
+the temporary `#if DEBUG` logging hook in `App.InitializeLogging` if not wanted.
