@@ -1,0 +1,8 @@
+{
+  // Pins the Uno.Sdk version used by WinUIGallery.Uno. This only affects projects
+  // that declare <Project Sdk="Uno.Sdk">; the WinUI Gallery app (Microsoft.NET.Sdk)
+  // is unaffected. See https://aka.platform.uno/using-uno-sdk
+  "msbuild-sdks": {
+    "Uno.Sdk": "6.7.0-dev.93"
+  }
+}
