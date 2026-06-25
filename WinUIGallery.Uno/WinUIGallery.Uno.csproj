@@ -1,0 +1,66 @@
+<Project Sdk="Uno.Sdk">
+
+  <Import Project="build\UnoExclusions.props" />
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-desktop;net10.0-browserwasm;net10.0-android;net10.0-ios</TargetFrameworks>
+
+    <OutputType>Exe</OutputType>
+    <UnoSingleProject>true</UnoSingleProject>
+
+    <!-- Reused gallery sources live in the WinUIGallery.* namespaces, and the source
+         generator + XAML x:Class names assume that root namespace. -->
+    <RootNamespace>WinUIGallery</RootNamespace>
+    <AssemblyName>WinUIGallery.Uno</AssemblyName>
+
+    <ApplicationTitle>WinUI Gallery (Uno)</ApplicationTitle>
+    <ApplicationId>com.microsoft.winuigallery.uno</ApplicationId>
+    <ApplicationDisplayVersion>2.9</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationPublisher>WinUI Gallery on Uno Platform</ApplicationPublisher>
+    <Description>WinUI Gallery running on Uno Platform.</Description>
+
+    <!-- ControlInfoData.json is deserialized via reflection-based JSON at runtime. -->
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+
+    <!-- Namespace the NavigationPageMappings source generator emits into. -->
+    <NavigationMappingsNamespace>WinUIGallery</NavigationMappingsNamespace>
+
+    <DefaultLanguage>en-US</DefaultLanguage>
+
+    <UnoFeatures>
+      SkiaRenderer;
+    </UnoFeatures>
+  </PropertyGroup>
+
+  <!-- App icon + splash (Uno.Resizetizer). Placeholder art; swap for the real gallery icon later. -->
+  <ItemGroup>
+    <UnoIcon Include="Assets\icon.svg" />
+    <UnoSplashScreen Include="Assets\splash_screen.svg" Color="#1F1F1F" />
+  </ItemGroup>
+
+  <!-- Expose the namespace property to the source generator. -->
+  <ItemGroup>
+    <CompilerVisibleProperty Include="NavigationMappingsNamespace" />
+  </ItemGroup>
+
+  <!-- Third-party packages used by reused gallery code (Uno-compatible builds). -->
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.WinUI.Converters" Version="8.2.251219" />
+    <PackageReference Include="CommunityToolkit.WinUI.Animations" Version="8.2.251219" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.Primitives" Version="8.2.251219" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.2.251219" />
+    <PackageReference Include="ColorCode.Core" Version="2.0.15" />
+  </ItemGroup>
+
+  <!-- Reuse the existing incremental source generator as an analyzer. -->
+  <ItemGroup>
+    <ProjectReference Include="..\WinUIGallery.SourceGenerator\WinUIGallery.SourceGenerator.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false"
+                      UndefineProperties="TargetFramework" />
+  </ItemGroup>
+
+  <Import Project="build\Reuse.targets" />
+  <Import Project="build\ControlInfoData.targets" />
+
+</Project>

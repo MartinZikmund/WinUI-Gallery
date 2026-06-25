@@ -1,0 +1,20 @@
+<Project>
+  <!--
+    Intentionally does NOT import the repo-root Directory.Build.props.
+    That file imports standalone.props which overrides BaseIntermediateOutputPath/
+    BaseOutputPath and other WinUI-specific settings that would break Uno's
+    multi-target obj/bin layout. The Uno head is a self-contained build island.
+  -->
+  <PropertyGroup>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Versions are managed inline in the csproj (Uno.Sdk supplies its own). -->
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+    <!--
+      NU1507: multiple sources without source mapping (we merge nuget.org + repo feeds)
+      NETSDK1201: RID specified won't create self-contained app
+      PRI257: default language not in included resources
+    -->
+    <NoWarn>$(NoWarn);NU1507;NETSDK1201;PRI257</NoWarn>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,26 @@
+<Project>
+  <!--
+    Derives a filtered ControlInfoData.json (excluded samples removed) into obj/, used by
+    BOTH the NavigationPageMappings source generator (AdditionalFiles) and the runtime
+    (Content, mapped back to the canonical logical path). Keeps upstream JSON pristine.
+  -->
+  <PropertyGroup>
+    <UnoControlInfoDataInput>$(MSBuildThisFileDirectory)..\..\WinUIGallery\SampleSupport\Data\ControlInfoData.json</UnoControlInfoDataInput>
+    <!-- NOTE: $(IntermediateOutputPath) is not yet set when this file is imported (before the SDK
+         targets), so we use $(BaseIntermediateOutputPath) (= obj\) which IS set in the SDK props.
+         The filtered content is identical across TFMs, so a shared obj-root file is fine. -->
+    <UnoControlInfoDataOutput>$(BaseIntermediateOutputPath)ControlInfoData.uno.json</UnoControlInfoDataOutput>
+  </PropertyGroup>
+
+  <Target Name="GenerateUnoControlInfoData" BeforeTargets="BeforeCompile;CoreCompile">
+    <PropertyGroup>
+      <_UnoExcludedIds>@(UnoExcludedSample)</_UnoExcludedIds>
+    </PropertyGroup>
+    <Exec Command="pwsh -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)Filter-ControlInfoData.ps1&quot; -InputPath &quot;$(UnoControlInfoDataInput)&quot; -OutputPath &quot;$(UnoControlInfoDataOutput)&quot; -ExcludedIds &quot;$(_UnoExcludedIds)&quot;" />
+  </Target>
+
+  <ItemGroup>
+    <AdditionalFiles Include="$(UnoControlInfoDataOutput)" />
+    <Content Include="$(UnoControlInfoDataOutput)" Link="SampleSupport\Data\ControlInfoData.json" />
+  </ItemGroup>
+</Project>

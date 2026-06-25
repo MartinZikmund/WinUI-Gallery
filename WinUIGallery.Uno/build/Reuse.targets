@@ -1,0 +1,49 @@
+<Project>
+  <!--
+    Links the upstream WinUI Gallery tree into the Uno head WITHOUT copying or
+    modifying it. Link metadata preserves the upstream-relative logical path so every
+    ms-appx:///Styles/..., ms-appx:///Assets/..., ms-appx:///Controls/... resolves
+    identically to the WinUI build.
+
+    Exclusions are applied via the Exclude attribute (same glob pass as the Include),
+    which is more reliable than a separate <Remove> across differing path forms.
+  -->
+  <PropertyGroup>
+    <_GalleryRoot>$(MSBuildThisFileDirectory)..\..\WinUIGallery\</_GalleryRoot>
+    <_UnoCommonExclude>$(_GalleryRoot)obj\**;$(_GalleryRoot)bin\**;$(_GalleryRoot)Assets\ControlIcons\**;$(_GalleryRoot)Samples\SampleCode\**</_UnoCommonExclude>
+    <!-- Explicit per-file exclusions (gallery-relative; prefixed to match the Include glob's path form). -->
+    <_UnoExcludedFiles>@(UnoExcludedFile->'$(_GalleryRoot)%(Identity)')</_UnoExcludedFiles>
+    <!-- Whole excluded-sample folders (folder name == ControlInfoData UniqueId). -->
+    <_UnoExcludedSamples>@(UnoExcludedSample->'$(_GalleryRoot)Samples\%(Identity)\**\*')</_UnoExcludedSamples>
+    <!-- Directory-glob exclusions (kept here so the glob expands against the real gallery root,
+         not the Uno project dir). LottieGen visuals + Win2D SceneNode helpers. -->
+    <_UnoExcludedDirs>$(_GalleryRoot)Assets\AnimatedVisuals\**\*;$(_GalleryRoot)SampleSupport\SampleHelpers\SceneNode\**\*;$(_GalleryRoot)SampleSupport\SamplePages\SampleWindow*.*;$(_GalleryRoot)SampleSupport\SamplePages\AppWindowTitleBar*Window.*;$(_GalleryRoot)SampleSupport\SamplePages\*SystemBackdropsWindow.*;$(_GalleryRoot)SampleSupport\SamplePages\TitleBar*Window.*;$(_GalleryRoot)SampleSupport\SamplePages\TabViewWindowingSamplePage.*</_UnoExcludedDirs>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Code-behind + helpers + models + hand-written SamplesNavigationPageMappings. -->
+    <Compile Include="$(_GalleryRoot)**\*.cs"
+             Exclude="$(_UnoCommonExclude);$(_GalleryRoot)App.xaml.cs;$(_UnoExcludedFiles);$(_UnoExcludedSamples);$(_UnoExcludedDirs)"
+             Link="%(RecursiveDir)%(Filename)%(Extension)" />
+
+    <!-- XAML pages/resources (App.xaml is added separately as ApplicationDefinition). -->
+    <Page Include="$(_GalleryRoot)**\*.xaml"
+          Exclude="$(_UnoCommonExclude);$(_GalleryRoot)App.xaml;$(_UnoExcludedFiles);$(_UnoExcludedSamples);$(_UnoExcludedDirs)"
+          Link="%(RecursiveDir)%(Filename)%(Extension)" />
+
+    <!-- App.xaml is provided LOCALLY (WinUIGallery.Uno/App.xaml) so the Uno.Sdk desktop
+         entry-point generator detects it; upstream App.xaml is excluded from the Page glob above. -->
+
+    <!-- Sample code snippets shown in the gallery UI. -->
+    <Content Include="$(_GalleryRoot)Samples\**\*.txt"
+             Exclude="$(_GalleryRoot)Samples\SampleCode\**;$(_UnoExcludedSamples)"
+             Link="Samples\%(RecursiveDir)%(Filename)%(Extension)" />
+
+    <!-- Image / media / data assets (ControlInfoData.json supplied filtered by ControlInfoData.targets). -->
+    <Content Include="$(_GalleryRoot)Assets\**"
+             Exclude="$(_GalleryRoot)Assets\ControlIcons\**;$(_GalleryRoot)Assets\**\*.cs"
+             Link="Assets\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(_GalleryRoot)Samples\Iconography\IconsData.json"
+             Link="Samples\Iconography\IconsData.json" />
+  </ItemGroup>
+</Project>

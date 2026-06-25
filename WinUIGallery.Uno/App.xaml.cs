@@ -1,0 +1,72 @@
+// Uno head bootstrap for the WinUI Gallery.
+// Pairs (by x:Class="WinUIGallery.App") with the local App.xaml (a copy of the upstream
+// resources). The upstream App.xaml.cs is excluded because it depends on WinAppSDK-only APIs
+// (AppNotifications, BadgeNotifications, JumpList, Win32 keyboard hook).
+
+using System.Threading.Tasks;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using WinUIGallery.Helpers;
+using WinUIGallery.Pages;
+
+namespace WinUIGallery;
+
+public partial class App : Application
+{
+    // Matches the static surface the reused gallery code expects (App.MainWindow).
+    internal static MainWindow MainWindow { get; private set; } = null!;
+
+    public App()
+    {
+        InitializeComponent();
+    }
+
+    /// <summary>
+    /// Wires Uno's internal logging into Microsoft.Extensions.Logging. Add a provider
+    /// (e.g. a console provider) to the factory to surface logs while debugging.
+    /// </summary>
+    public static void InitializeLogging()
+    {
+#if DEBUG
+        var factory = LoggerFactory.Create(builder =>
+        {
+            builder.SetMinimumLevel(LogLevel.Warning);
+            builder.AddFilter("Uno", LogLevel.Warning);
+            builder.AddFilter("Microsoft", LogLevel.Warning);
+        });
+
+        global::Uno.Extensions.LogExtensionPoint.AmbientLoggerFactory = factory;
+
+#if HAS_UNO
+        global::Uno.UI.Adapter.Microsoft.Extensions.Logging.LoggingAdapter.Initialize();
+#endif
+#endif
+    }
+
+    protected override void OnLaunched(LaunchActivatedEventArgs args)
+    {
+        MainWindow = new MainWindow();
+        WindowHelper.TrackWindow(MainWindow);
+
+        _ = EnsureWindowAsync();
+    }
+
+    private async Task EnsureWindowAsync()
+    {
+        await ControlInfoDataSource.Instance.GetGroupsAsync();
+        await IconsDataSource.Instance.LoadIcons();
+
+        MainWindow.AddNavigationMenuItems();
+        ThemeHelper.Initialize();
+
+        MainWindow.Navigate(typeof(HomePage), string.Empty);
+
+        if (MainWindow.NavigationView.MenuItems.Count > 0 &&
+            MainWindow.NavigationView.MenuItems[0] is NavigationViewItem firstItem)
+        {
+            firstItem.IsSelected = true;
+        }
+
+        MainWindow.Activate();
+    }
+}

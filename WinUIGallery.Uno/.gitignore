@@ -1,0 +1,9 @@
+# Build outputs (the repo root .gitignore already covers most of these)
+bin/
+obj/
+
+# Derived at build time from the upstream ControlInfoData.json (see build/ControlInfoData.targets)
+ControlInfoData.uno.json
+
+# Local build/diagnostic logs
+*.log
