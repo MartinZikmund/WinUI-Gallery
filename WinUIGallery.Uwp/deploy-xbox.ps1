@@ -24,7 +24,9 @@ param(
     # Relaunch what's installed instead of uploading the .msix again.
     [switch] $SkipInstall,
     # Have the host log keys and focus to LocalState\input-trace.log (starts a fresh log).
-    [switch] $TraceInput
+    [switch] $TraceInput,
+    # Install only: leave the console's foreground app alone.
+    [switch] $NoLaunch
 )
 $ErrorActionPreference = 'Stop'
 $base = "https://${XboxIp}:$Port"
@@ -93,6 +95,7 @@ while (-not ($pkg = Get-InstalledPackage)) {
 }
 if (-not $SkipInstall) { Write-Host "Installed in $([int]((Get-Date) - $started).TotalSeconds) s" }
 Write-Host "PackageFullName: $($pkg.PackageFullName)  PRAID: $($pkg.PackageRelativeId)"
+if ($NoLaunch) { Remove-Item $jar -ErrorAction SilentlyContinue; return }
 
 $pkgB64 = [uri]::EscapeDataString((ConvertTo-B64 $pkg.PackageFullName))
 $localState = "knownfolderid=LocalAppData&packagefullname=$([uri]::EscapeDataString($pkg.PackageFullName))&path=%5CLocalState"
