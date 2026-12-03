@@ -3,6 +3,6 @@
   // that declare <Project Sdk="Uno.Sdk">; the WinUI Gallery app (Microsoft.NET.Sdk)
   // is unaffected. See https://aka.platform.uno/using-uno-sdk
   "msbuild-sdks": {
-    "Uno.Sdk": "7.0.0-dev.75"
+    "Uno.Sdk": "7.1.0-dev.61"
   }
 }
