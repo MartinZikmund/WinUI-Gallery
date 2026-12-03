@@ -1,0 +1,9 @@
+<Project Sdk="Uno.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <CtkComponent>Animations</CtkComponent>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CommunityToolkit.WinUI.Extensions/CommunityToolkit.WinUI.Extensions.csproj" />
+  </ItemGroup>
+</Project>

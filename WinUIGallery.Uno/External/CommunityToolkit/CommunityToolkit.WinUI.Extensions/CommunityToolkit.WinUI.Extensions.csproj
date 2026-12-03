@@ -1,0 +1,11 @@
+<Project Sdk="Uno.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <CtkComponent>Extensions</CtkComponent>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="CommunityToolkit.WinUI.Animations" />
+    <CtkPatchedFile Include="Tree\DependencyObjectExtensions.cs" />
+    <Compile Include="Patched\*.cs" />
+  </ItemGroup>
+</Project>

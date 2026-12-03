@@ -1,0 +1,6 @@
+<Project Sdk="Uno.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <CtkComponent>Converters</CtkComponent>
+  </PropertyGroup>
+</Project>

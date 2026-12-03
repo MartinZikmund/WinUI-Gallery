@@ -28,9 +28,8 @@
 
     <DefaultLanguage>en-US</DefaultLanguage>
 
-    <UnoFeatures>
-      SkiaRenderer;
-    </UnoFeatures>
+    <!-- External/ holds separately built projects (and the CommunityToolkit submodule). -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);External\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <!-- App icon + splash (Uno.Resizetizer). Placeholder art; swap for the real gallery icon later. -->
@@ -44,13 +43,16 @@
     <CompilerVisibleProperty Include="NavigationMappingsNamespace" />
   </ItemGroup>
 
-  <!-- Third-party packages used by reused gallery code (Uno-compatible builds). -->
+  <!-- Third-party packages used by reused gallery code. -->
   <ItemGroup>
-    <PackageReference Include="CommunityToolkit.WinUI.Converters" Version="8.2.251219" />
-    <PackageReference Include="CommunityToolkit.WinUI.Animations" Version="8.2.251219" />
-    <PackageReference Include="CommunityToolkit.WinUI.Controls.Primitives" Version="8.2.251219" />
-    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.2.251219" />
     <PackageReference Include="ColorCode.Core" Version="2.0.15" />
+  </ItemGroup>
+  <!-- CommunityToolkit built from source against Uno 7 (see External/CommunityToolkit/Directory.Build.props). -->
+  <ItemGroup>
+    <ProjectReference Include="External\CommunityToolkit\CommunityToolkit.WinUI.Converters\CommunityToolkit.WinUI.Converters.csproj" />
+    <ProjectReference Include="External\CommunityToolkit\CommunityToolkit.WinUI.Animations\CommunityToolkit.WinUI.Animations.csproj" />
+    <ProjectReference Include="External\CommunityToolkit\CommunityToolkit.WinUI.Controls.Primitives\CommunityToolkit.WinUI.Controls.Primitives.csproj" />
+    <ProjectReference Include="External\CommunityToolkit\CommunityToolkit.WinUI.Controls.SettingsControls\CommunityToolkit.WinUI.Controls.SettingsControls.csproj" />
   </ItemGroup>
 
   <!-- Reuse the existing incremental source generator as an analyzer. -->

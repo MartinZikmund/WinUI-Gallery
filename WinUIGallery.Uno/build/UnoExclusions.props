@@ -18,6 +18,10 @@
 
     <!-- CsWin32 P/Invoke surface  -> Replacements/Helpers/NativeMethods.cs -->
     <UnoExcludedFile Include="Helpers\NativeMethods.cs" />
+    <!-- Physical-path asset loader (no filesystem on WASM) -> Replacements/Helpers/FileLoader.cs -->
+    <UnoExcludedFile Include="Helpers\FileLoader.cs" />
+    <!-- Process.GetCurrentProcess() unsupported on WASM -> Replacements/Helpers/ProcessInfoHelper.cs -->
+    <UnoExcludedFile Include="Helpers\ProcessInfoHelper.cs" />
     <!-- Test-automation idle hook -> Replacements/Helpers/IdleSynchronizer.cs -->
     <UnoExcludedFile Include="Helpers\IdleSynchronizer.cs" />
     <!-- Taskbar JumpList         -> Replacements/Helpers/JumpListHelper.cs -->
@@ -33,11 +37,11 @@
     <!-- Legacy settings migration uses Microsoft.Windows.Storage; the Uno App skips migration. -->
     <UnoExcludedFile Include="Helpers\SettingsHelper\SettingsMigration.cs" />
 
-    <!-- Replaced with a copy that makes ControlExampleSubstitution `partial` (uno-private#2154 F6). -->
+    <!-- Replaced: ControlExampleSubstitution made `partial` (F6) + no duplicate DP registration (F10, uno#23555). -->
     <UnoExcludedFile Include="Controls\ControlExample.xaml.cs" />
 
-    <!-- References the excluded TabViewWindowingSamplePage -> empty shim (NavigationView sub-nav demo). -->
-    <UnoExcludedFile Include="Helpers\SamplesNavigationPageMappings.cs" />
+    <!-- Null-default ChildrenTransitions collection-initializer NRE -> Replacements/Pages/SettingsPage.xaml wraps it in a TransitionCollection. -->
+    <UnoExcludedFile Include="Pages\SettingsPage.xaml" />
 
     <!-- Replaced: x:Name on a ThemeDictionary resource -> x:Key (uno-private#2154 F9). -->
     <UnoExcludedFile Include="Controls\HomePage\HomePageHeader.xaml" />
@@ -46,7 +50,7 @@
     <UnoExcludedFile Include="CollectionsInterop.cs" />
     <UnoExcludedFile Include="Behaviors\ImageScrollBehavior.cs" />
 
-    <!-- Windowing support page (used only by excluded AppWindow samples). -->
+    <!-- Win32 P/Invoke windowing support page (used only by the excluded AppWindow sample). -->
     <UnoExcludedFile Include="SampleSupport\SamplePages\ModalWindow.xaml" />
     <UnoExcludedFile Include="SampleSupport\SamplePages\ModalWindow.xaml.cs" />
     <!-- NOTE: directory-glob exclusions (Assets\AnimatedVisuals\**, SampleSupport\SampleHelpers\SceneNode\**)
@@ -60,7 +64,6 @@
     <UnoExcludedSample Include="JumpList" />
     <UnoExcludedSample Include="ContentIsland" />
     <UnoExcludedSample Include="AppWindow" />
-    <UnoExcludedSample Include="AppWindowTitleBar" />
 
     <!-- LottieGen / Win2D animated visuals (F1). -->
     <UnoExcludedSample Include="AnimatedVisualPlayer" />
@@ -68,13 +71,14 @@
     <UnoExcludedSample Include="IconElement" />
     <!-- IXamlCondition parse-time markup not supported by the Uno XAML parser (F3). -->
     <UnoExcludedSample Include="CustomXamlConditionals" />
-    <!-- Microsoft.Windows.Storage.Pickers (new WinAppSDK pickers) not in Uno (F4). -->
+    <!-- Ambiguous ThumbnailMode: Uno ships a non-WinRT Windows.Storage.ThumbnailMode. -->
     <UnoExcludedSample Include="StoragePickers" />
+    <!-- Uno creates the default MediaPlayer only on template apply, so OnNavigatedTo NREs. -->
     <UnoExcludedSample Include="MediaPlayerElement" />
-    <UnoExcludedSample Include="RichEditBox" />
-    <UnoExcludedSample Include="Clipboard" />
-    <!-- Animated-bitmap BitmapImage APIs (IsAnimatedBitmap/AutoPlay/Play/Stop) (F2). -->
+    <!-- x:Bind to the x:Name'd BitmapImage inside Image.Source isn't resolved (UXAML0001). -->
     <UnoExcludedSample Include="Image" />
+    <!-- Tab content (SamplePage1) calls ConnectedAnimationService, not implemented on Uno. -->
+    <UnoExcludedSample Include="TabView" />
 
     <!-- Object-property quoted-literal XAML codegen bug (F7). -->
     <UnoExcludedSample Include="Button" />
@@ -85,11 +89,6 @@
     <UnoExcludedSample Include="RepeatButton" />
     <UnoExcludedSample Include="ToggleButton" />
 
-    <!-- Reference WinAppSDK windowing support pages (SizeInt32/PointInt32 ctors, COM .As interop). -->
-    <UnoExcludedSample Include="TitleBar" />
-    <UnoExcludedSample Include="TabView" />
-    <UnoExcludedSample Include="SystemBackdrops" />
-    <UnoExcludedSample Include="CreateMultipleWindows" />
     <!-- MapControl needs a Bing/Azure Maps key + native control. -->
     <UnoExcludedSample Include="MapControl" />
   </ItemGroup>

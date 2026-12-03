@@ -5,4 +5,13 @@
   -->
   <Project Path="WinUIGallery.Uno/WinUIGallery.Uno.csproj" />
   <Project Path="WinUIGallery.SourceGenerator/WinUIGallery.SourceGenerator.csproj" />
+  <Folder Name="/CommunityToolkit/">
+    <Project Path="WinUIGallery.Uno/External/CommunityToolkit/CommunityToolkit.WinUI.Extensions/CommunityToolkit.WinUI.Extensions.csproj" />
+    <Project Path="WinUIGallery.Uno/External/CommunityToolkit/CommunityToolkit.WinUI.Helpers/CommunityToolkit.WinUI.Helpers.csproj" />
+    <Project Path="WinUIGallery.Uno/External/CommunityToolkit/CommunityToolkit.WinUI.Triggers/CommunityToolkit.WinUI.Triggers.csproj" />
+    <Project Path="WinUIGallery.Uno/External/CommunityToolkit/CommunityToolkit.WinUI.Converters/CommunityToolkit.WinUI.Converters.csproj" />
+    <Project Path="WinUIGallery.Uno/External/CommunityToolkit/CommunityToolkit.WinUI.Animations/CommunityToolkit.WinUI.Animations.csproj" />
+    <Project Path="WinUIGallery.Uno/External/CommunityToolkit/CommunityToolkit.WinUI.Controls.Primitives/CommunityToolkit.WinUI.Controls.Primitives.csproj" />
+    <Project Path="WinUIGallery.Uno/External/CommunityToolkit/CommunityToolkit.WinUI.Controls.SettingsControls/CommunityToolkit.WinUI.Controls.SettingsControls.csproj" />
+  </Folder>
 </Solution>

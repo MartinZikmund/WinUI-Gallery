@@ -53,20 +53,28 @@ public partial class App : Application
 
     private async Task EnsureWindowAsync()
     {
-        await ControlInfoDataSource.Instance.GetGroupsAsync();
-        await IconsDataSource.Instance.LoadIcons();
-
-        MainWindow.AddNavigationMenuItems();
-        ThemeHelper.Initialize();
-
-        MainWindow.Navigate(typeof(HomePage), string.Empty);
-
-        if (MainWindow.NavigationView.MenuItems.Count > 0 &&
-            MainWindow.NavigationView.MenuItems[0] is NavigationViewItem firstItem)
+        try
         {
-            firstItem.IsSelected = true;
-        }
+            MainWindow.Activate();
+            await ControlInfoDataSource.Instance.GetGroupsAsync();
+            await IconsDataSource.Instance.LoadIcons();
 
-        MainWindow.Activate();
+            MainWindow.AddNavigationMenuItems();
+            ThemeHelper.Initialize();
+
+            MainWindow.Navigate(typeof(HomePage), string.Empty);
+
+            if (MainWindow.NavigationView.MenuItems.Count > 0 &&
+                MainWindow.NavigationView.MenuItems[0] is NavigationViewItem firstItem)
+            {
+                firstItem.IsSelected = true;
+            }
+
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error during window initialization: {ex}");
+            global::System.Diagnostics.Debug.WriteLine($"Error during window initialization: {ex}");
+        }
     }
 }

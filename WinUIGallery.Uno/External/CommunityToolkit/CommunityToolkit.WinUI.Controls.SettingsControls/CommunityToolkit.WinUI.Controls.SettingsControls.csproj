@@ -1,0 +1,9 @@
+<Project Sdk="Uno.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <CtkComponent>SettingsControls</CtkComponent>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CommunityToolkit.WinUI.Triggers/CommunityToolkit.WinUI.Triggers.csproj" />
+  </ItemGroup>
+</Project>

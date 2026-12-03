@@ -17,7 +17,7 @@
     <_UnoExcludedSamples>@(UnoExcludedSample->'$(_GalleryRoot)Samples\%(Identity)\**\*')</_UnoExcludedSamples>
     <!-- Directory-glob exclusions (kept here so the glob expands against the real gallery root,
          not the Uno project dir). LottieGen visuals + Win2D SceneNode helpers. -->
-    <_UnoExcludedDirs>$(_GalleryRoot)Assets\AnimatedVisuals\**\*;$(_GalleryRoot)SampleSupport\SampleHelpers\SceneNode\**\*;$(_GalleryRoot)SampleSupport\SamplePages\SampleWindow*.*;$(_GalleryRoot)SampleSupport\SamplePages\AppWindowTitleBar*Window.*;$(_GalleryRoot)SampleSupport\SamplePages\*SystemBackdropsWindow.*;$(_GalleryRoot)SampleSupport\SamplePages\TitleBar*Window.*;$(_GalleryRoot)SampleSupport\SamplePages\TabViewWindowingSamplePage.*</_UnoExcludedDirs>
+    <_UnoExcludedDirs>$(_GalleryRoot)Assets\AnimatedVisuals\**\*;$(_GalleryRoot)SampleSupport\SampleHelpers\SceneNode\**\*</_UnoExcludedDirs>
   </PropertyGroup>
 
   <ItemGroup>

@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <CtkComponentSrc>$(CtkRoot)components\$(CtkComponent)\src\</CtkComponentSrc>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- @(CtkPatchedFile): upstream files (relative to the component src) replaced by a copy under Patched\. -->
+    <Compile Include="$(CtkComponentSrc)**\*.cs" Exclude="$(CtkComponentSrc)obj\**;$(CtkComponentSrc)bin\**;@(CtkPatchedFile->'$(CtkComponentSrc)%(Identity)')" />
+    <Page Include="$(CtkComponentSrc)**\*.xaml" Exclude="$(CtkComponentSrc)obj\**;$(CtkComponentSrc)bin\**"
+          Link="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
