@@ -48,10 +48,10 @@ public partial class App : Application
         MainWindow = new MainWindow();
         WindowHelper.TrackWindow(MainWindow);
 
-        _ = EnsureWindowAsync();
+        _ = EnsureWindowAsync(args.Arguments?.Trim() ?? string.Empty);
     }
 
-    private async Task EnsureWindowAsync()
+    private async Task EnsureWindowAsync(string launchArguments)
     {
         try
         {
@@ -62,9 +62,21 @@ public partial class App : Application
             MainWindow.AddNavigationMenuItems();
             ThemeHelper.Initialize();
 
-            MainWindow.Navigate(typeof(HomePage), string.Empty);
+            // Same routing as upstream's launch arguments: a group or item id opens that page.
+            var targetPageType = typeof(HomePage);
+            if (ControlInfoDataSource.Instance.Groups.Any(g => g.UniqueId == launchArguments))
+            {
+                targetPageType = typeof(SectionPage);
+            }
+            else if (ControlInfoDataSource.Instance.Groups.Any(g => g.Items.Any(i => i.UniqueId == launchArguments)))
+            {
+                targetPageType = typeof(ItemPage);
+            }
 
-            if (MainWindow.NavigationView.MenuItems.Count > 0 &&
+            MainWindow.Navigate(targetPageType, targetPageType == typeof(HomePage) ? string.Empty : launchArguments);
+
+            if (targetPageType == typeof(HomePage) &&
+                MainWindow.NavigationView.MenuItems.Count > 0 &&
                 MainWindow.NavigationView.MenuItems[0] is NavigationViewItem firstItem)
             {
                 firstItem.IsSelected = true;
